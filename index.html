@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಪಾಠ ಯೋಜನೆ ಸಿದ್ಧತಾ ಸಾಧನ - 4ನೇ ತರಗತಿ ಪರಿಸರ ಅಧ್ಯಯನ (Bilingual EVS)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tiro+Kannada&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap');
+
+  :root{
+    --primary:#1f4b7a;
+    --primary-dark:#143354;
+    --accent:#c98a2c;
+    --bg:#f4efe6;
+    --card:#ffffff;
+    --border:#c9b79a;
+    --text:#2b2117;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Noto Sans Kannada','Noto Sans','Tiro Kannada',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    margin:0;
+    padding:20px;
+    padding-bottom: 40px;
+  }
+  h1,h2,h3{font-family:'Tiro Kannada','Noto Sans',sans-serif;}
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--primary);
+    color:#fff;
+    padding:14px 20px;
+    border-radius:10px;
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+  }
+  .toolbar h1{font-size:18px; margin:0; margin-right:auto;}
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    border-radius:6px;
+    padding:9px 16px;
+    font-size:14px;
+    font-weight:600;
+    transition:.15s;
+  }
+  .btn-accent{background:var(--accent); color:#3a2600;}
+  .btn-accent:hover{filter:brightness(1.08);}
+  .btn-light{background:#fff; color:var(--primary);}
+  .btn-light:hover{background:#f0e6d6;}
+  .btn-danger{background:#a33232; color:#fff;}
+  .btn-danger:hover{background:#8a2727;}
+  .btn-outline{background:transparent; border:1px solid #fff; color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.15);}
+
+  .school-info{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:24px;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .school-info h2{margin-top:0; color:var(--primary); font-size:19px; border-bottom:2px solid var(--accent); padding-bottom:8px;}
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+  }
+  .field{display:flex; flex-direction:column; gap:4px;}
+  .field label{font-size:13px; font-weight:600; color:var(--primary-dark);}
+  .field input, .field select, textarea{
+    font-family:inherit;
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:8px 10px;
+    font-size:14px;
+    background:#fffdf9;
+    color:var(--text);
+    width:100%;
+  }
+  .field input:focus, textarea:focus{outline:2px solid var(--accent); border-color:var(--accent);}
+
+  #saveStatus{font-size:12px; color:#e9dcc3; margin-left:6px;}
+
+  .plans-container{display:flex; flex-direction:column; gap:28px;}
+
+  .lesson-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px 22px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    position:relative;
+    margin-bottom: 30px;
+  }
+  .lesson-card-header{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:12px; flex-wrap:wrap; gap:8px;
+  }
+  .lesson-card-header .tag{
+    background:var(--primary); color:#fff; padding:4px 12px; border-radius:20px; font-size:13px; font-weight:600;
+  }
+  .card-actions{display:flex; gap:8px;}
+  .card-actions button{padding:6px 12px; font-size:13px;}
+
+  .lp-title-row{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .lp-sub-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:12mm;
+    margin-bottom:12px;
+  }
+  .lp-fullwidth{margin-bottom:12px;}
+  
+  textarea{
+    resize:none; 
+    overflow:hidden; 
+    min-height:40px;
+    line-height: 1.4;
+  }
+  .lp-capacity textarea{min-height:50px;}
+
+  table.plan-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:12px;
+  }
+  table.plan-table th, table.plan-table td{
+    border:1px solid var(--border);
+    padding:6px 8px;
+    vertical-align:top;
+  }
+  table.plan-table th{
+    background:#efe2c8;
+    color:var(--primary-dark);
+    font-size:12px;
+  }
+  table.plan-table td textarea{
+    width:100%; 
+    border:none; 
+    background:transparent; 
+    font-size:11.5px;
+    padding:0;
+    margin:0;
+  }
+  table.plan-table td textarea:focus{outline:1px dashed var(--accent);}
+  .stage-cell{
+    background:#faf3e6;
+    font-weight:700;
+    color:var(--primary);
+    text-align:center;
+    width:110px;
+    vertical-align: middle;
+  }
+
+  .resources-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;
+  }
+
+  .signature-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:16px; margin-bottom:15px;
+  }
+  .signature-row .field input{border-bottom:1px solid var(--text); border-top:none; border-left:none; border-right:none; border-radius:0; background:transparent;}
+
+  footer{text-align:center; color:#8a7c66; font-size:12px; margin-top:30px; padding-bottom:20px;}
+  footer a{color: var(--primary); text-decoration: none; font-weight: 600;}
+  footer a:hover{text-decoration: underline;}
+
+  @media print{
+    @page{ size:A4 landscape; margin:6mm; }
+    body{background:#fff; padding:0; font-size:10.5px;}
+    .toolbar, .card-actions, .screen-footer{display:none !important;}
+    .plans-container{gap:0;}
+    
+    .lesson-card{
+      box-shadow:none; 
+      border:none; 
+      padding:2px 4px; 
+      page-break-inside: auto;
+      page-break-after: always;
+      margin-bottom: 0;
+      position: relative;
+      min-height: 98vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .lesson-card:last-child{page-break-after: auto;}
+    
+    .school-info{
+      box-shadow:none; 
+      border:1px solid #333; 
+      padding:10px; 
+      margin-bottom:10px;
+      page-break-after: always;
+    }
+    
+    .print-footer{
+      display: block !important;
+      position: relative;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 9.5px;
+      color: #444;
+      border-top: 1px solid #bbb;
+      padding-top: 4px;
+    }
+    .print-footer a{
+      color: #1f4b7a;
+      text-decoration: none;
+    }
+
+    textarea{
+      border:none !important; 
+      resize:none; 
+      padding:0 !important; 
+      background: transparent !important;
+      overflow: visible !important;
+    }
+    table.plan-table{margin-top:2px;}
+    .lp-title-row, .lp-sub-row, .lp-fullwidth, .resources-row{margin-bottom:4px !important;}
+    .signature-row{margin-top:8px !important; margin-bottom:10px !important;}
+
+    body.print-single .lesson-card{display:none !important;}
+    body.print-single .lesson-card.print-target{display:flex !important; page-break-after:auto; height:auto;}
+    body.print-single .school-info{display:block !important; page-break-after:avoid; margin-bottom:10px;}
+  }
+
+  .print-footer{display: none;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h1>📘 Lesson Plan Tool - 4th Std EVS (Bilingual: English & Kannada)</h1>
+  <span id="saveStatus">Auto-save: Ready</span>
+  <button class="btn-accent" onclick="loadAllLessons()">📑 Load All Chapters</button>
+  <button class="btn-outline" onclick="printAll()">🖨️ Print All (Auto-fits 1 or 2 Pages)</button>
+  <button class="btn-danger" onclick="resetToDefault()" style="font-size:12px; padding:6px 10px;">🔄 Reset Default</button>
+</div>
+
+<div class="school-info" id="schoolInfo">
+  <h2>School Information / ಶಾಲೆಯ ಮಾಹಿತಿ</h2>
+  <div class="info-grid">
+    <div class="field"><label>School Name / ಶಾಲೆಯ ಹೆಸರು</label><input type="text" id="schoolName" oninput="saveAll()"></div>
+    <div class="field"><label>Taluk / ತಾಲೂಕು</label><input type="text" id="taluk" oninput="saveAll()"></div>
+    <div class="field"><label>District / ಜಿಲ್ಲೆ</label><input type="text" id="district" oninput="saveAll()"></div>
+    <div class="field"><label>Cluster / ಸಂಕೀರ್ಣ</label><input type="text" id="cluster" oninput="saveAll()"></div>
+    <div class="field"><label>Academic Year / ಶೈಕ್ಷಣಿಕ ವರ್ಷ</label><input type="text" id="year" value="2026-27" oninput="saveAll()"></div>
+    <div class="field"><label>Class / ತರಗತಿ</label><input type="text" id="className" value="4th Standard / ೪ನೇ ತರಗತಿ" oninput="saveAll()"></div>
+    <div class="field"><label>Subject / ವಿಷಯ</label><input type="text" id="subject" value="Environmental Studies Bilingual / ಪರಿಸರ ಅಧ್ಯಯನ (ದ್ವಿಭಾಷೆ)" oninput="saveAll()"></div>
+    <div class="field"><label>Teacher Name / ಶಿಕ್ಷಕರ ಹೆಸರು</label><input type="text" id="teacherName" oninput="saveAll()"></div>
+  </div>
+</div>
+
+<div class="plans-container" id="plansContainer"></div>
+
+<footer class="screen-footer">
+  SCHOOL RESOURCE CENTER: <a href="https://bilingualmediumschools.blogspot.com/" target="_blank">https://bilingualmediumschools.blogspot.com/</a>
+</footer>
+
+<template id="lessonTemplate">
+  <div class="lesson-card" data-id="">
+    <div class="lesson-card-header">
+      <span class="tag">Lesson Plan / ಪಾಠ ಯೋಜನೆ</span>
+      <div class="card-actions">
+        <button class="btn-light" onclick="printSingle(this)">🖨️ Print This Chapter</button>
+        <button class="btn-danger" onclick="deleteCard(this)">🗑️ Remove</button>
+      </div>
+    </div>
+
+    <div class="lp-title-row">
+      <div class="field">
+        <label>Chapter Name / ಪಾಠದ ಹೆಸರು</label>
+        <select class="f-unitName" onchange="onUnitChange(this); autoResizeAll();" oninput="saveAll()">
+          <option value="1. The Animal Kingdom / ಪ್ರಾಣಿ ಸಾಮ್ರಾಜ್ಯ">1. The Animal Kingdom / ಪ್ರಾಣಿ ಸಾಮ್ರಾಜ್ಯ</option>
+          <option value="2. Honey, Sweet Honey / ಜೇನು, ಸಿಹಿ ಜೇನು">2. Honey, Sweet Honey / ಜೇನು, ಸಿಹಿ ಜೇನು</option>
+          <option value="3. Go Around The Forest / ವನಸಂಚಾರ (ಕಾಡಿನಲ್ಲಿ ಸುತ್ತಾಡೋಣ)">3. Go Around The Forest / ವನಸಂಚಾರ (ಕಾಡಿನಲ್ಲಿ ಸುತ್ತಾಡೋಣ)</option>
+          <option value="4. Roots - Support of the plant / ಸಸ್ಯಾಧಾರ ಬೇರು">4. Roots - Support of the plant / ಸಸ್ಯಾಧಾರ ಬೇರು</option>
+          <option value="5. Flowers - Colours / ಹೂವುಗಳು - ಬಣ್ಣಗಳು">5. Flowers - Colours / ಹೂವುಗಳು - ಬಣ್ಣಗಳು</option>
+          <option value="6. Each Drop / ಪ್ರತಿ ಹನಿ">6. Each Drop / ಪ್ರತಿ ಹನಿ</option>
+          <option value="7. Water Pollution - Conservation / ನೀರಿನ ಮಾಲಿನ್ಯ - ಸಂರಕ್ಷಣೆ">7. Water Pollution - Conservation / ನೀರಿನ ಮಾಲಿನ್ಯ - ಸಂರಕ್ಷಣೆ</option>
+          <option value="8. Food - Health / ಆಹಾರ - ಆರೋಗ್ಯ">8. Food - Health / ಆಹಾರ - ಆರೋಗ್ಯ</option>
+          <option value="9. Food Habit / ಆಹಾರದ ಅಭ್ಯಾಸಗಳು">9. Food Habit / ಆಹಾರದ ಅಭ್ಯಾಸಗಳು</option>
+          <option value="10. Shelter - Its Variety / ಆಶ್ರಯ - ವಿವಿಧತೆಗಳು">10. Shelter - Its Variety / ಆಶ್ರಯ - ವಿವಿಧತೆಗಳು</option>
+          <option value="11. Waste is Wealth / ತ್ಯಾಜ್ಯವೇ ಸಂಪತ್ತು">11. Waste is Wealth / ತ್ಯಾಜ್ಯವೇ ಸಂಪತ್ತು</option>
+          <option value="12. Learn Mapping - Know directions / ನಕ್ಷೆ ರಚನೆ - ದಿಕ್ಕುಗಳ ಅರಿವು">12. Learn Mapping - Know directions / ನಕ್ಷೆ ರಚನೆ - ದಿಕ್ಕುಗಳ ಅರಿವು</option>
+        </select>
+      </div>
+      <div class="field"><label>Type / ಪ್ರಕಾರ</label>
+        <select class="f-genre" oninput="saveAll()">
+          <option value="Concept / ಪರಿಕಲ್ಪನೆ">Concept / ಪರಿಕಲ್ಪನೆ</option>
+          <option value="Activity / ಚಟುವಟಿಕೆ">Activity / ಚಟುವಟಿಕೆ</option>
+        </select>
+      </div>
+      <div class="field"><label>Domain / ಕ್ಷೇತ್ರ</label>
+        <select class="f-field" oninput="saveAll()">
+          <option>Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ</option>
+          <option>Social Studies / ಸಮಾಜ ವಿಜ್ಞಾನ</option>
+        </select>
+      </div>
+      <div class="field"><label>Date / ದಿನಾಂಕ</label><input type="date" class="f-date" oninput="saveAll()"></div>
+    </div>
+
+    <div class="lp-sub-row">
+      <div class="field"><label>Resource / Source / ಆಕರ</label><input type="text" class="f-author" value="KTBS Bilingual Textbook" oninput="saveAll()"></div>
+      <div class="field"><label>Page Number / ಪುಟ ಸಂಖ್ಯೆ</label><input type="text" class="f-pageno" value="1-161" oninput="saveAll()"></div>
+      <div class="field"><label>Teaching Hours / ಬೋಧನಾ ಅವಧಿ</label><input type="text" class="f-hours" value="6" oninput="saveAll()"></div>
+    </div>
+
+    <div class="field lp-fullwidth lp-capacity">
+      <label>Learning Competency / ಕಲಿಕಾ ಸಾಮರ್ಥ್ಯ (English & Kannada)</label>
+      <textarea class="f-capacity" oninput="autoResize(this); saveAll();"></textarea>
+    </div>
+
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>Stage (5Es) / ಹಂತಗಳು</th>
+          <th>Key Concepts / ಕಲಿಕಾಂಶಗಳು (English / ಕನ್ನಡ)</th>
+          <th>Facilitating Activities / ಕಲಿಕಾ ಚಟುವಟಿಕೆಗಳು</th>
+          <th>Teaching Aids / ಕಲಿಕೋಪಕರಣಗಳು</th>
+          <th>Assessment Questions / ಮೌಲ್ಯಮಾಪನ ಪ್ರಶ್ನೆಗಳು</th>
+          <th>Teacher's Reflection / ಸ್ವ ಅವಲೋಕನ</th>
+        </tr>
+      </thead>
+      <tbody class="stageBody"></tbody>
+    </table>
+
+    <div class="resources-row">
+      <div class="field"><label>Bilingual Key Terms / ದ್ವಿಭಾಷಾ ಪ್ರಮುಖ ಪದಗಳು</label><textarea class="f-grammar" oninput="autoResize(this); saveAll();"></textarea></div>
+      <div class="field"><label>Extended Activity / ಹೆಚ್ಚುವರಿ ಚಟುವಟಿಕೆ</label><textarea class="f-project" oninput="autoResize(this); saveAll();"></textarea></div>
+    </div>
+
+    <div class="signature-row">
+      <div class="field"><label>Teacher's Signature / ಶಿಕ್ಷಕರ ಸಹಿ</label><input type="text" class="f-teacherSign" oninput="saveAll()"></div>
+      <div class="field"><label>Headmaster's Signature / ಮುಖ್ಯ ಗುರುಗಳ ಸಹಿ</label><input type="text" class="f-hmSign" oninput="saveAll()"></div>
+    </div>
+
+    <div class="print-footer">
+      SCHOOL RESOURCE CENTER: <a href="https://bilingualmediumschools.blogspot.com/" target="_blank">https://bilingualmediumschools.blogspot.com/</a>
+    </div>
+  </div>
+</template>
+
+<script>
+const LESSON_DATABASE = {
+  "1. The Animal Kingdom / ಪ್ರಾಣಿ ಸಾಮ್ರಾಜ್ಯ": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "1", hours: "6",
+    capacity: "Distinguishes between animals based on size, shapes, food habits, and behavior. / ಗಾತ್ರ, ಆಕಾರ, ಆಹಾರ ಪದ್ಧತಿ ಮತ್ತು ವರ್ತನೆಯ ಆಧಾರದ ಮೇಲೆ ಪ್ರಾಣಿಗಳನ್ನು ವಿಂಗಡಿಸುವುದು.",
+    grammar: "Animal Kingdom / ಪ್ರಾಣಿ ಸಾಮ್ರಾಜ್ಯ, Habitat / ಆವಾಸಸ್ಥಾನ, Behavior / ವರ್ತನೆ.",
+    project: "Make a chart of domestic and wild animals with pictures / ಸಾಕು ಮತ್ತು ಕಾಡು ಪ್ರಾಣಿಗಳ ಚಿತ್ರಗಳ ಚಾರ್ಟ್ ತಯಾರಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Discuss different animals seen around us, in forests, and zoos. / ನಮ್ಮ ಸುತ್ತಮುತ್ತ, ಕಾಡು ಮತ್ತು ಮೃಗಾಲಯದಲ್ಲಿ ಕಾಣುವ ವಿವಿಧ ಪ್ರಾಣಿಗಳ ಬಗ್ಗೆ ಚರ್ಚಿಸುವುದು.", activity: "Name and imitate animal sounds. / ಪ್ರಾಣಿಗಳ ಹೆಸರು ಹೇಳಿ ಅವುಗಳ ಧ್ವನಿ ಅನುಕರಿಸುವುದು.", material: "Flashcards / ಫ್ಲಾಶ್ ಕಾರ್ಡ್‌ಗಳು", eval: "Name two wild animals. / ಎರಡು ಕಾಡು ಪ್ರಾಣಿಗಳನ್ನು ಹೆಸರಿಸಿ.", reflect: ""},
+      {desc: "Explore: Classify animals by their food habits (herbivores, carnivores). / ಪ್ರಾಣಿಗಳ ಆಹಾರ ಪದ್ಧತಿಯ ಆಧಾರದ ಮೇಲೆ ವರ್ಗೀಕರಿಸುವುದು.", activity: "Sorting game of animal food habits. / ಪ್ರಾಣಿಗಳ ಆಹಾರ ಪದ್ಧತಿಯ ವಿಂಗಡಣಾ ಆಟ.", material: "Picture cards / ಚಿತ್ರ ಕಾರ್ಡ್‌ಗಳು", eval: "What do cows eat? / ಹಸುಗಳು ಏನು ತಿನ್ನುತ್ತವೆ?", reflect: ""},
+      {desc: "Explain: Explain animal diversity and features in bilingual form. / ಪ್ರಾಣಿ ವೈವಿಧ್ಯತೆ ಮತ್ತು ಲಕ್ಷಣಗಳನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate animal classification on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಪ್ರಾಣಿ ವರ್ಗೀಕರಣ ತೋರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "What is a carnivore? / ಮಾಂಸಾಹಾರಿ ಪ್ರಾಣಿ ಎಂದರೇನು?", reflect: ""},
+      {desc: "Expand: Solve animal kingdom worksheets. / ಪ್ರಾಣಿ ಸಾಮ್ರಾಜ್ಯ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List 5 animals with their young ones. / ೫ ಪ್ರಾಣಿಗಳನ್ನು ಅವುಗಳ ಮರಿಗಳೊಂದಿಗೆ ಪಟ್ಟಿ ಮಾಡಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on the Animal Kingdom. / ಪ್ರಾಣಿ ಸಾಮ್ರಾಜ್ಯ ಪಾಠದ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Are animal characteristics understood? / ಪ್ರಾಣಿಗಳ ಲಕ್ಷಣಗಳು ಅರ್ಥವಾಗಿವೆಯೇ?", reflect: "___"}
+    ]
+  },
+  "2. Honey, Sweet Honey / ಜೇನು, ಸಿಹಿ ಜೇನು": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "12", hours: "6",
+    capacity: "Sequences the process of honey collection and understands role of bees in nature. / ಜೇನು ಸಂಗ್ರಹಣೆಯ ಹಂತಗಳನ್ನು ಕ್ರಮವಾಗಿ ತಿಳಿಯುವುದು ಮತ್ತು ಪ್ರಕೃತಿಯಲ್ಲಿ ಜೇನುನೊಣಗಳ ಪಾತ್ರ ಅರಿಯುವುದು.",
+    grammar: "Honeybee / ಜೇನುನೊಣ, Honey collection / ಜೇನು ಸಂಗ್ರಹಣೆ, Nectar / ಮಕರಂದ.",
+    project: "Make a poster on importance of honeybees in pollination / ಪರಾಗಸ್ಪರ್ಶದಲ್ಲಿ ಜೇನುನೊಣಗಳ ಮಹತ್ವ ಕುರಿತು ಪೋಸ್ಟರ್ ತಯಾರಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Taste or discuss honey and where it comes from. / ಜೇನುತುಪ್ಪದ ರುಚಿ ಮತ್ತು ಅದು ಎಲ್ಲಿಂದ ಸಿಗುತ್ತದೆ ಎಂದು ಚರ್ಚಿಸುವುದು.", activity: "Talk about honeybees and beehives. / ಜೇನುನೊಣಗಳು ಮತ್ತು ಜೇನುಗೂಡಿನ ಬಗ್ಗೆ ಮಾತನಾಡುವುದು.", material: "Honey sample / ಜೇನುತುಪ್ಪ", eval: "Where do bees build hives? / ಜೇನುನೊಣಗಳು ಎಲ್ಲಿ ಗೂಡು ಕಟ್ಟುತ್ತವೆ?", reflect: ""},
+      {desc: "Explore: Understand how bees collect nectar from flowers. / ಜೇನುನೊಣಗಳು ಹೂವುಗಳಿಂದ ಮಕರಂದ ಹೇಗೆ ಸಂಗ್ರಹಿಸುತ್ತವೆ ಎಂದು ತಿಳಿಯುವುದು.", activity: "Group discussion on bee pollination. / ಜೇನು ಪರಾಗಸ್ಪರ್ಶ ಕುರಿತು ಗುಂಪು ಚರ್ಚೆ.", material: "Pictures / ಚಿತ್ರಗಳು", eval: "Why do bees visit flowers? / ಜೇನುನೊಣಗಳು ಹೂವುಗಳ ಬಳಿಗೆ ಏಕೆ ಹೋಗುತ್ತವೆ?", reflect: ""},
+      {desc: "Explain: Explain honey collection process and uses in bilingual form. / ಜೇನು ಸಂಗ್ರಹಣೆ ಪ್ರಕ್ರಿಯೆ ಮತ್ತು ಉಪಯೋಗಗಳನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate process steps on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಹಂತಗಳನ್ನು ತೋರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "How is honey extracted from beehives? / ಜೇನುಗೂಡಿನಿಂದ ಜೇನು ಹೇಗೆ ತೆಗೆಯಲಾಗುತ್ತದೆ?", reflect: ""},
+      {desc: "Expand: Solve honey-bee worksheets. / ಜೇನುನೊಣಗಳ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List uses of honey. / ಜೇನುತುಪ್ಪದ ಉಪಯೋಗಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Honey lesson. / ಜೇನು ಪಾಠದ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Can students sequence honey collection? / ಮಕ್ಕಳು ಜೇನು ಸಂಗ್ರಹಣಾ ಹಂತಗಳನ್ನು ಕ್ರಮವಾಗಿ ಹೇಳಬಲ್ಲರೇ?", reflect: "___"}
+    ]
+  },
+  "3. Go Around The Forest / ವನಸಂಚಾರ (ಕಾಡಿನಲ್ಲಿ ಸುತ್ತಾಡೋಣ)": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "24", hours: "7",
+    capacity: "Explores forest wealth, flora, fauna, and interdependence in nature. / ಕಾಡಿನ ಸಂಪತ್ತು, ಸಸ್ಯವರ್ಗ, ಪ್ರಾಣಿವರ್ಗ ಮತ್ತು ಪ್ರಕೃತಿಯಲ್ಲಿನ ಪರಸ್ಪರ ಅವಲಂಬನೆ ಅರಿಯುವುದು.",
+    grammar: "Forest / ಕಾಡು, Flora / ಸಸ್ಯಸಂಪತ್ತು, Fauna / ಪ್ರಾಣಿಸಂಪತ್ತು, Interdependence / ಪರಸ್ಪರ ಅವಲಂಬನೆ.",
+    project: "Make a collage of forest plants and animals using magazines / ಮ್ಯಾಗಜೀನ್ ಚಿತ್ರ ಬಳಸಿ ಕಾಡಿನ ಸಸ್ಯ-ಪ್ರಾಣಿಗಳ ಕೊಲಾಜ್ ತಯಾರಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Discuss what a forest is, animals living there, and trees. / ಕಾಡು ಎಂದರೇನು, ಅಲ್ಲಿ ವಾಸಿಸುವ ಪ್ರಾಣಿಗಳು ಮತ್ತು ಮರಗಳ ಬಗ್ಗೆ ಚರ್ಚಿಸುವುದು.", activity: "Watch a picture or video of a dense forest. / ದಟ್ಟ ಕಾಡಿನ ಚಿತ್ರ ಅಥವಾ ವೀಡಿಯೊ ವೀಕ್ಷಣೆ.", material: "Pictures / ಚಿತ್ರಗಳು", eval: "What do we find in a forest? / ಕಾಡಿನಲ್ಲಿ ನಮಗೆ ಏನೇನು ಸಿಗುತ್ತದೆ?", reflect: ""},
+      {desc: "Explore: Investigate forest products and tribal life dependency. / ಕಾಡಿನ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಅಲ್ಲಿನ ಜನರ ಅವಲಂಬನೆ ಅನ್ವೇಷಣೆ.", activity: "Group discussion on forest benefits. / ಕಾಡಿನ ಉಪಯೋಗಗಳ ಕುರಿತು ಗುಂಪು ಚರ್ಚೆ.", material: "Charts / ಚಾರ್ಟ್‌ಗಳು", eval: "Name two products we get from forests. / ಕಾಡಿನಿಂದ ಸಿಗುವ ಎರಡು ಉತ್ಪನ್ನಗಳನ್ನು ಹೆಸರಿಸಿ.", reflect: ""},
+      {desc: "Explain: Explain forest ecosystem and protection in bilingual form. / ಕಾಡಿನ ಪರಿಸರ ವ್ಯವಸ್ಥೆ ಮತ್ತು ರಕ್ಷಣೆಯನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate forest importance on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಕಾಡಿನ ಮಹತ್ವ ವಿವರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "Why are forests called green lungs? / ಕಾಡುಗಳನ್ನು ಹಸಿರು ಶ್ವಾಸಕೋಶ ಎಂದು ಏಕೆ ಕರೆಯುತ್ತಾರೆ?", reflect: ""},
+      {desc: "Expand: Solve forest worksheets. / ಕಾಡಿನ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List 4 ways to protect forests. / ಕಾಡು ರಕ್ಷಿಸಲು ೪ ಮಾರ್ಗಗಳನ್ನು ತಿಳಿಸಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Forests. / ಕಾಡಿನ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Are forest ecosystem concepts clear? / ಕಾಡಿನ ಪರಿಸರ ಪರಿಕಲ್ಪನೆ ಸ್ಪಷ್ಟವಾಗಿದೆಯೇ?", reflect: "___"}
+    ]
+  },
+  "4. Roots - Support of the plant / ಸಸ್ಯಾಧಾರ ಬೇರು": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "37", hours: "6",
+    capacity: "Understands types of roots (taproot, fibrous) and their functions in plants. / ಬೇರಿನ ವಿಧಗಳು (ಮುಖ್ಯ ಬೇರು, ನಾರುಬೇರು) ಮತ್ತು ಸಸ್ಯಗಳಲ್ಲಿ ಅವುಗಳ ಕೆಲಸಗಳನ್ನು ಅರಿಯುವುದು.",
+    grammar: "Roots / ಬೇರುಗಳು, Taproot / ಮುಖ್ಯ ಬೇರು, Fibrous root / ನಾರುಬೇರು, Support / ಆಧಾರ.",
+    project: "Collect different types of plant roots (weed/grass) and observe them / ವಿವಿಧ ಸಸ್ಯಗಳ ಬೇರುಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ ಗಮನಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Pull out a small weed and observe what is under the soil. / ಸಣ್ಣ ಕಳೆಯೊಂದನ್ನು ಕಿತ್ತು ಮಣ್ಣಿನ ಕೆಳಗೆ ಏನಿದೆ ಎಂದು ಗಮನಿಸುವುದು.", activity: "Observe plant roots carefully. / ಸಸ್ಯಗಳ ಬೇರುಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ವೀಕ್ಷಿಸುವುದು.", material: "Plant specimens / ಸಸ್ಯ ಮಾದರಿಗಳು", eval: "What holds a plant firmly in the soil? / ಸಸ್ಯವನ್ನು ಮಣ್ಣಿನಲ್ಲಿ ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿದುಕೊಳ್ಳುವುದು ಯಾವುದು?", reflect: ""},
+      {desc: "Explore: Compare taproots of trees with fibrous roots of grass. / ಮರದ ಮುಖ್ಯ ಬೇರನ್ನು ಹುಲ್ಲಿನ ನಾರುಬೇರಿನೊಂದಿಗೆ ಹೋಲಿಸಿ ನೋಡುವುದು.", activity: "Root sorting and comparison activity. / ಬೇರುಗಳ ವಿಂಗಡಣೆ ಮತ್ತು ಹೋಲಿಕೆ ಚಟುವಟಿಕೆ.", material: "Root samples / ಬೇರುಗಳ ಮಾದರಿ", eval: "What is the difference between taproot and fibrous root? / ಮುಖ್ಯ ಬೇರು ಮತ್ತು ನಾರುಬೇರಿನ ವ್ಯತ್ಯಾಸವೇನು?", reflect: ""},
+      {desc: "Explain: Explain root functions (absorption of water, support) in bilingual form. / ಬೇರಿನ ಕೆಲಸಗಳನ್ನು (ನೀರು ಹೀರುವುದು, ಆಧಾರ ನೀಡುವುದು) ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate root functions on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಬೇರಿನ ಕೆಲಸ ವಿವರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "Why do plants need roots? / ಸಸ್ಯಗಳಿಗೆ ಬೇರುಗಳು ಏಕೆ ಬೇಕು?", reflect: ""},
+      {desc: "Expand: Solve root worksheets. / ಬೇರಿನ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List plants with edible roots. / ತಿನ್ನಬಹುದಾದ ಬೇರುಗಳಿರುವ ಸಸ್ಯಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Plant Roots. / ಸಸ್ಯ ಬೇರುಗಳ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Can students identify root types? / ಮಕ್ಕಳು ಬೇರಿನ ವಿಧಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲರೇ?", reflect: "___"}
+    ]
+  },
+  "5. Flowers - Colours / ಹೂವುಗಳು - ಬಣ್ಣಗಳು": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "44", hours: "6",
+    capacity: "Explores uses of flowers, colors, fragrance, and parts of a flower in daily life. / ಹೂವುಗಳ ಉಪಯೋಗಗಳು, ಬಣ್ಣಗಳು, ಪರಿಮಳ ಮತ್ತು ಹೂವಿನ ಭಾಗಗಳನ್ನು ದೈನಂದಿನ ಜೀವನದಲ್ಲಿ ಅರಿಯುವುದು.",
+    grammar: "Flowers / ಹೂವುಗಳು, Fragrance / ಪರಿಮಳ, Petals / ದಳಗಳು, Uses / ಉಪಯೋಗಗಳು.",
+    project: "Make a pressed flower bookmark using fallen petals / ಬಿದ್ದ ಹೂವಿನ ದಳಗಳನ್ನು ಬಳಸಿ ಪ್ರೆಸ್ಡ್ ಫ್ಲವರ್ ಬುಕ್‌ಮಾರ್ಕ್ ತಯಾರಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Bring different flowers to class and discuss their colors and scents. / ವಿವಿಧ ಹೂವುಗಳನ್ನು ತರಗತಿಗೆ ತಂದು ಅವುಗಳ ಬಣ್ಣ ಮತ್ತು ಪರಿಮಳದ ಬಗ್ಗೆ ಚರ್ಚಿಸುವುದು.", activity: "Flower observation and smelling activity. / ಹೂವುಗಳ ವೀಕ್ಷಣೆ ಮತ್ತು ವಾಸನೆ ನೋಡುವ ಚಟುವಟಿಕೆ.", material: "Various flowers / ವಿವಿಧ ಹೂವುಗಳು", eval: "What is your favorite flower? / ನಿಮ್ಮ ನೆಚ್ಚಿನ ಹೂವು ಯಾವುದು?", reflect: ""},
+      {desc: "Explore: Observe parts of a flower (petals, sepals) and list uses of flowers (garlands, medicine, perfumes). / ಹೂವಿನ ಭಾಗಗಳನ್ನು ಗಮನಿಸಿ, ಹೂವಿನ ಉಪಯೋಗಗಳನ್ನು (ಮಾಲೆ, ಔಷಧಿ, ಸೆಂಟು) ಪಟ್ಟಿ ಮಾಡುವುದು.", activity: "Group listing of flower uses. / ಹೂವಿನ ಉಪಯೋಗಗಳ ಗುಂಪು ಪಟ್ಟಿ.", material: "Flower samples / ಹೂವುಗಳು", eval: "Name a flower used for making medicine or perfume. / ಔಷಧಿ ಅಥವಾ ಸೆಂಟು ತಯಾರಿಸಲು ಬಳಸುವ ಹೂವು ಹೆಸರಿಸಿ.", reflect: ""},
+      {desc: "Explain: Explain uses of flowers and pollination role in bilingual form. / ಹೂವುಗಳ ಉಪಯೋಗಗಳು ಮತ್ತು ಪರಾಗಸ್ಪರ್ಶ ಪಾತ್ರವನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate on blackboard. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಪ್ರದರ್ಶಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "Why do plants produce flowers? / ಸಸ್ಯಗಳು ಹೂವುಗಳನ್ನು ಏಕೆ ಬಿಡುತ್ತವೆ?", reflect: ""},
+      {desc: "Expand: Solve flower worksheets. / ಹೂವುಗಳ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List 5 flowers and their colors. / ೫ ಹೂವುಗಳು ಮತ್ತು ಅವುಗಳ ಬಣ್ಣಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Flowers. / ಹೂವುಗಳ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Are flower uses and parts understood? / ಹೂವಿನ ಉಪಯೋಗಗಳು ಮತ್ತು ಭಾಗಗಳು ಅರ್ಥವಾಗಿವೆಯೇ?", reflect: "___"}
+    ]
+  },
+  "6. Each Drop / ಪ್ರತಿ ಹನಿ": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "53", hours: "7",
+    capacity: "Analyzes the use and importance of water, and water conservation practices. / ನೀರಿನ ಬಳಕೆ, ಮಹತ್ವ ಮತ್ತು ನೀರು ಸಂರಕ್ಷಣಾ ಪದ್ಧತಿಗಳನ್ನು ವಿಶ್ಲೇಷಿಸುವುದು.",
+    grammar: "Water / ನೀರು, Conservation / ಸಂರಕ್ಷಣೆ, Drop / ಹನಿ, Value of water / ನೀರಿನ ಬೆಲೆ.",
+    project: "Fix a dripping tap or collect waste RO water for plants / ಸೋರುವ ನಲ್ಲಿಯನ್ನು ಸರಿಪಡಿಸುವುದು ಅಥವಾ ವ್ಯರ್ಥ ನೀರನ್ನು ಗಿಡಗಳಿಗೆ ಹಾಕುವುದು.",
+    stages: [
+      {desc: "Engage: Discuss how water is used at home and what happens if taps run dry. / ಮನೆಯಲ್ಲಿ ನೀರನ್ನು ಹೇಗೆ ಬಳಸಲಾಗುತ್ತದೆ ಮತ್ತು ನಲ್ಲಿಗಳು ಬಸಿದುಹೋದರೆ ಏನಾಗುತ್ತದೆ ಎಂದು ಚರ್ಚೆ.", activity: "Talk about daily water consumption. / ದೈನಂದಿನ ನೀರಿನ ಬಳಕೆಯ ಬಗ್ಗೆ ಮಾತುಕತೆ.", material: "None", eval: "How much water do you use daily? / ನೀವು ಪ್ರತಿದಿನ ಎಷ್ಟು ನೀರು ಬಳಸುತ್ತೀರಿ?", reflect: ""},
+      {desc: "Explore: Investigate water wastage at school or home and suggest solutions. / ಶಾಲೆ ಅಥವಾ ಮನೆಯಲ್ಲಿ ನೀರು ವ್ಯರ್ಥವಾಗುವುದನ್ನು ಗುರುತಿಸಿ ಪರಿಹಾರ ಸೂಚಿಸುವುದು.", activity: "Water audit activity in campus. / ಕ್ಯಾಂಪಸ್‌ನಲ್ಲಿ ನೀರಿನ ಆಡಿಟ್ ಚಟುವಟಿಕೆ.", material: "Notebooks / ನೋಟ್‌ಬುಕ್", eval: "How can we stop water wastage? / ನೀರು ವ್ಯರ್ಥವಾಗುವುದನ್ನು ಹೇಗೆ ತಡೆಯಬಹುದು?", reflect: ""},
+      {desc: "Explain: Explain water conservation methods and value of every drop in bilingual form. / ನೀರು ಸಂರಕ್ಷಣಾ ವಿಧಾನಗಳು ಮತ್ತು ಪ್ರತಿ ಹನಿಯ ಮಹತ್ವವನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate conservation steps on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಸಂರಕ್ಷಣಾ ಹಂತ ವಿವರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "Why is every drop of water precious? / ನೀರಿನ ಪ್ರತಿಯೊಂದು ಹನಿ ಏಕೆ ಅಮೂಲ್ಯ?", reflect: ""},
+      {desc: "Expand: Solve water conservation worksheets. / ನೀರು ಸಂರಕ್ಷಣೆಯ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List 5 ways to save water at home. / ಮನೆಯಲ್ಲಿ ನೀರು ಉಳಿಸಲು ೫ ಮಾರ್ಗಗಳನ್ನು ತಿಳಿಸಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on water conservation. / ನೀರು ಸಂರಕ್ಷಣೆಯ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Can students value water conservation? / ಮಕ್ಕಳು ನೀರು ಸಂರಕ್ಷಣೆಯ ಮಹತ್ವ ಅರಿತಿದ್ದಾರೆಯೇ?", reflect: "___"}
+    ]
+  },
+  "7. Water Pollution - Conservation / ನೀರಿನ ಮಾಲಿನ್ಯ - ಸಂರಕ್ಷಣೆ": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "71", hours: "7",
+    capacity: "Speaks about issues of water pollution, its impact on health, and conservation measures. / ನೀರಿನ ಮಾಲಿನ್ಯದ ಸಮಸ್ಯೆಗಳು, ಆರೋಗ್ಯದ ಮೇಲೆ ಉಂಟಾಗುವ ಪರಿಣಾಮ ಮತ್ತು ಸಂರಕ್ಷಣಾ ಕ್ರಮಗಳ ಬಗ್ಗೆ ಚರ್ಚಿಸುವುದು.",
+    grammar: "Water pollution / ನೀರಿನ ಮಾಲಿನ್ಯ, Health impact / ಆರೋಗ್ಯದ ಮೇಲೆ ಪರಿಣಾಮ, Purification / ಶುದ್ಧೀಕರಣ.",
+    project: "Make a poster on 'Stop Water Pollution' / 'ನೀರಿನ ಮಾಲಿನ್ಯ ತಡೆಯಿರಿ' ಕುರಿತು ಪೋಸ್ಟರ್ ತಯಾರಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Discuss muddy or polluted river water and factory waste. / ಕಲುಷಿತ ನದಿ ನೀರು ಮತ್ತು ಕಾರ್ಖಾನೆ ತ್ಯಾಜ್ಯಗಳ ಬಗ್ಗೆ ಚರ್ಚಿಸುವುದು.", activity: "Observe clean vs dirty water samples. / ಸ್ವಚ್ಛ ಹಾಗೂ ಕಲುಷಿತ ನೀರಿನ ಮಾದರಿ ವೀಕ್ಷಣೆ.", material: "Water samples / ನೀರಿನ ಮಾದರಿ", eval: "What makes water impure? / ನೀರನ್ನು ಕಲುಷಿತಗೊಳಿಸುವುದು ಯಾವುದು?", reflect: ""},
+      {desc: "Explore: Investigate causes of water pollution in local water bodies. / ಸ್ಥಳೀಯ ಜಲಮೂಲಗಳಲ್ಲಿ ನೀರಿನ ಮಾಲಿನ್ಯಕ್ಕೆ ಕಾರಣಗಳನ್ನು ಅನ್ವೇಷಣೆ.", activity: "Group discussion on pollution sources. / ಮಾಲಿನ್ಯ ಮೂಲಗಳ ಕುರಿತು ಗುಂಪು ಚರ್ಚೆ.", material: "Charts / ಚಾರ್ಟ್‌ಗಳು", eval: "How does sewage affect rivers? / ಒಳಚರಂಡಿ ನೀರು ನದಿಗಳ ಮೇಲೆ ಹೇಗೆ ಪರಿಣಾಮ ಬೀರುತ್ತದೆ?", reflect: ""},
+      {desc: "Explain: Explain water pollution causes, health impacts, and purification methods in bilingual form. / ನೀರಿನ ಮಾಲಿನ್ಯದ ಕಾರಣಗಳು, ಆರೋಗ್ಯದ ಮೇಲಿನ ಪರಿಣಾಮ ಮತ್ತು ಶುದ್ಧೀಕರಣ ವಿಧಾನವನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate water purification methods on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ನೀರು ಶುದ್ಧೀಕರಣ ವಿವರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "What diseases are caused by polluted water? / ಕಲುಷಿತ ನೀﬁನಿಂದ ಯಾವ ರೋಗಗಳು ಬರುತ್ತವೆ?", reflect: ""},
+      {desc: "Expand: Solve water pollution worksheets. / ನೀರಿನ ಮಾಲಿನ್ಯದ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List 4 ways to prevent water pollution. / ನೀರಿನ ಮಾಲಿನ್ಯ ತಡೆಯಲು ೪ ಮಾರ್ಗಗಳನ್ನು ತಿಳಿಸಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Water Pollution and Conservation. / ನೀರಿನ ಮಾಲಿನ್ಯ ಮತ್ತು ಸಂರಕ್ಷಣೆಯ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Are water pollution impacts understood? / ನೀರಿನ ಮಾಲಿನ್ಯದ ಪರಿಣಾಮಗಳು ಅರ್ಥವಾಗಿವೆಯೇ?", reflect: "___"}
+    ]
+  },
+  "8. Food - Health / ಆಹಾರ - ಆರೋಗ್ಯ": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "80", hours: "8",
+    capacity: "Understands balanced diet, nutrients, and the relationship between food and good health. / ಸಮತೋಲಿತ ಆಹಾರ, ಪೋಷಕಾಂಶಗಳು ಮತ್ತು ಆಹಾರ ಹಾಗೂ ಉತ್ತಮ ಆರೋಗ್ಯದ ನಡುವಿನ ಸಂಬಂಧ ಅರಿಯುವುದು.",
+    grammar: "Balanced diet / ಸಮತೋಲಿತ ಆಹಾರ, Nutrients / ಪೋಷಕಾಂಶಗಳು, Health / ಆರೋಗ್ಯ, Vitamins / ಜೀವಸತ್ವಗಳು.",
+    project: "Make a chart of healthy food items (fruits, vegetables, grains) / ಆರೋಗ್ಯಕರ ಆಹಾರ ಪದಾರ್ಥಗಳ ಚಾರ್ಟ್ ತಯಾರಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Discuss what we eat daily and why we need food. / ನಾವು ಪ್ರತಿದಿನ ಏನು ತಿನ್ನುತ್ತೇವೆ ಮತ್ತು ನಮಗೆ ಆಹಾರ ಏಕೆ ಬೇಕು ಎಂದು ಚರ್ಚಿಸುವುದು.", activity: "List everyday food items. / ದೈನಂದಿನ ಆಹಾರ ಪದಾರ್ಥಗಳ ಪಟ್ಟಿ.", material: "Food items / ಆಹಾರ ಪದಾರ್ಥಗಳು", eval: "What happens if we do not eat food? / ನಾವು ಆಹಾರ ತಿನ್ನದಿದ್ದರೆ ಏನಾಗುತ್ತದೆ?", reflect: ""},
+      {desc: "Explore: Classify foods into energy-giving, body-building, and protective foods. / ಆಹಾರಗಳನ್ನು ಶಕ್ತಿ ನೀಡುವ, ದೇಹ ವರ್ಧಕ ಮತ್ತು ರಕ್ಷಣಾತ್ಮಕ ಆಹಾರಗಳಾಗಿ ವರ್ಗೀಕರಿಸುವುದು.", activity: "Food grouping activity. / ಆಹಾರ ವರ್ಗೀಕರಣ ಚಟುವಟಿಕೆ.", material: "Food flashcards / ಆಹಾರ ಕಾರ್ಡ್‌ಗಳು", eval: "Which food gives us energy? / ಯಾವ ಆಹಾರ ನಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ?", reflect: ""},
+      {desc: "Explain: Explain balanced diet and nutrients (carbohydrates, proteins, vitamins) in bilingual form. / ಸಮತೋಲಿತ ಆಹಾರ ಮತ್ತು ಪೋಷಕಾಂಶಗಳನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate food pyramid on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಆಹಾರ ಪಿರಮಿಡ್ ತೋರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "What is a balanced diet? / ಸಮತೋಲಿತ ಆಹಾರ ಎಂದರೇನು?", reflect: ""},
+      {desc: "Expand: Solve food and health worksheets. / ಆಹಾರ ಮತ್ತು ಆರೋಗ್ಯದ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List sources of proteins and vitamins. / ಪ್ರೊಟೀನ್ ಮತ್ತು ವಿಟಮಿನ್‌ಗಳ ಮೂಲಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Food and Health. / ಆಹಾರ ಮತ್ತು ಆರೋಗ್ಯದ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Can students identify healthy diet components? / ಮಕ್ಕಳು ಆರೋಗ್ಯಕರ ಆಹಾರದ ಅಂಶಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲರೇ?", reflect: "___"}
+    ]
+  },
+  "9. Food Habit / ಆಹಾರದ ಅಭ್ಯಾಸಗಳು": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "102", hours: "6",
+    capacity: "Explores regional food habits, cultural diversity in food, and good eating habits. / ಪ್ರಾದೇಶಿಕ ಆಹಾರ ಅಭ್ಯಾಸಗಳು, ಆಹಾರದಲ್ಲಿನ ಸಾಂಸ್ಕೃತಿಕ ವೈವಿಧ್ಯತೆ ಮತ್ತು ಉತ್ತಮ ತಿನ್ನುವ ಅಭ್ಯಾಸಗಳನ್ನು ಅರಿಯುವುದು.",
+    grammar: "Food habits / ಆಹಾರ ಅಭ್ಯಾಸಗಳು, Regional food / ಪ್ರಾದೇಶಿಕ ಆಹಾರ, Eating habits / ತಿನ್ನುವ ಅಭ್ಯಾಸಗಳು.",
+    project: "Collect recipes of traditional local dishes from parents / ಪೋಷಕರಿಂದ ಸಾಂಪ್ರದಾಯಿಕ ಸ್ಥಳೀಯ ತಿನಿಸುಗಳ ಪಾಕವಿಧಾನ ಸಂಗ್ರಹಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Discuss different foods eaten in different regions or states. / ವಿವಿಧ ಪ್ರದೇಶ ಅಥವಾ ರಾಜ್ಯಗಳಲ್ಲಿ ತಿನ್ನುವ ವಿವಿಧ ಆಹಾರಗಳ ಬಗ್ಗೆ ಚರ್ಚಿಸುವುದು.", activity: "Talk about favorite local dishes. / ನೆಚ್ಚಿನ ಸ್ಥಳೀಯ ತಿನಿಸುಗಳ ಬಗ್ಗೆ ಮಾತನಾಡುವುದು.", material: "Pictures / ಚಿತ್ರಗಳು", eval: "What special dish is prepared during festivals in your home? / ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಹಬ್ಬದಂದು ಯಾವ ವಿಶೇಷ ತಿನಿಸು ತಯಾರಿಸುತ್ತಾರೆ?", reflect: ""},
+      {desc: "Explore: Compare food habits of people living in coastal regions vs plains. / ಕರಾವಳಿ ಮತ್ತು ಬಯಲುಸೀಮೆ ಜನರ ಆಹಾರ ಅಭ್ಯಾಸಗಳನ್ನು ಹೋಲಿಸುವುದು.", activity: "Group discussion on regional food diversity. / ಪ್ರಾದೇಶಿಕ ಆಹಾರ ವೈವಿಧ್ಯತೆಯ ಕುರಿತು ಗುಂಪು ಚರ್ಚೆ.", material: "Charts / ಚಾರ್ಟ್‌ಗಳು", eval: "Why do coastal people eat more fish? / ಕರಾವಳಿ ಜನರು ಹೆಚ್ಚು ಮೀನು ಏಕೆ ತಿನ್ನುತ್ತಾರೆ?", reflect: ""},
+      {desc: "Explain: Explain factors influencing food habits and table manners in bilingual form. / ಆಹಾರ ಅಭ್ಯಾಸಗಳ ಮೇಲೆ ಪ್ರಭಾವ ಬೀರುವ ಅಂಶಗಳು ಮತ್ತು ಊಟದ ಶಿಷ್ಟಾಚಾರವನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate good eating habits on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಉತ್ತಮ ಅಭ್ಯಾಸಗಳನ್ನು ವಿವರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "Why should we wash hands before eating? / ಊಟ ಮಾಡುವ ಮೊದಲು ಕೈ ತೊಳೆದುಕೊಳ್ಳುವುದು ಏಕೆ?", reflect: ""},
+      {desc: "Expand: Solve food habit worksheets. / ಆಹಾರ ಅಭ್ಯಾಸಗಳ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List 3 good eating habits. / ೩ ಉತ್ತಮ ಊಟದ ಅಭ್ಯಾಸಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Food Habits. / ಆಹಾರ ಅಭ್ಯಾಸಗಳ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Are regional food diversity concepts clear? / ಪ್ರಾದೇಶಿಕ ಆಹಾರ ವೈವಿಧ್ಯತೆ ಅರ್ಥವಾಗಿದೆಯೇ?", reflect: "___"}
+    ]
+  },
+  "10. Shelter - Its Variety / ಆಶ್ರಯ - ವಿವಿಧತೆಗಳು": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Social Studies / ಸಮಾಜ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "114", hours: "7",
+    capacity: "Explores types of houses (pucca, kutcha, tents, eco-friendly) and animal shelters. / ಮನೆಗಳ ವಿಧಗಳು (ಪಕ್ಕಾ, ಕಚ್ಚಾ, ಗುಡಾರ, ಪರಿಸರ ಸ್ನೇಹಿ) ಮತ್ತು ಪ್ರಾಣಿಗಳ ಆಶ್ರಯ ಸ್ಥಾನಗಳನ್ನು ಅರಿಯುವುದು.",
+    grammar: "Shelter / ಆಶ್ರಯ, Pucca house / ಪಕ್ಕಾ ಮನೆ, Kutcha house / ಕಚ್ಚಾ ಮನೆ, Animal shelter / ಪ್ರಾಣಿಗಳ ಆಶ್ರಯ.",
+    project: "Make a model of a house using mud, straw, or matchsticks / ಮಣ್ಣು, ಹುಲ್ಲು ಅಥವಾ ಕಡ್ಡಿ ಬಳಸಿ ಮನೆಯ ಮಾದರಿ ತಯಾರಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Discuss different types of houses people live in across villages and cities. / ಗ್ರಾಮ ಮತ್ತು ನಗರಗಳಲ್ಲಿ ಜನರು ವಾಸಿಸುವ ವಿವಿಧ ರೀತಿಯ ಮನೆಗಳ ಬಗ್ಗೆ ಚರ್ಚಿಸುವುದು.", activity: "Describe own house and materials used. / ಸ್ವಂತ ಮನೆ ಮತ್ತು ಬಳಸಿದ ವಸ್ತುಗಳನ್ನು ವಿವರಿಸುವುದು.", material: "Pictures / ಚಿತ್ರಗಳು", eval: "What materials are used to build a pucca house? / ಪಕ್ಕಾ ಮನೆ ನಿರ್ಮಿಸಲು ಯಾವ ವಸ್ತುಗಳು ಬೇಕು?", reflect: ""},
+      {desc: "Explore: Compare houses built in heavy rainfall regions with dry regions. / ಅಧಿಕ ಮಳೆ ಬೀರುವ ಪ್ರದೇಶಗಳ ಮನೆಗಳನ್ನು ಒಣ ಪ್ರದೇಶಗಳ ಮನೆಗಳೊಂದಿಗೆ ಹೋಲಿಸುವುದು.", activity: "Group classification of house types. / ಮನೆಗಳ ವಿಧಗಳ ಗುಂಪು ವಿಂಗಡಣೆ.", material: "Flashcards / ಫ್ಲಾಶ್ ಕಾರ್ಡ್‌ಗಳು", eval: "Why do houses in heavy rain areas have sloping roofs? / ಅಧಿಕ ಮಳೆ ಬೀರುವ ಪ್ರದೇಶದ ಮನೆಗಳಿಗೆ ಇಳಿಜಾರು ಮೇಲ್ಛಾವಣಿ ಏಕೆ ಇರುತ್ತದೆ?", reflect: ""},
+      {desc: "Explain: Explain human and animal shelters in bilingual form. / ಮಾನವ ಮತ್ತು ಪ್ರಾಣಿಗಳ ಆಶ್ರಯ ಸ್ಥಾನಗಳನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate shelter types on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ಆಶ್ರಯ ವಿಧಗಳನ್ನು ವಿವರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "Where does a bird live? / ಪಕ್ಷಿ ಎಲ್ಲಿ ವಾಸಿಸುತ್ತದೆ?", reflect: ""},
+      {desc: "Expand: Solve shelter worksheets. / ಆಶ್ರಯ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "Match animals to their shelters. / ಪ್ರಾಣಿಗಳನ್ನು ಅವುಗಳ ಆಶ್ರಯ ಸ್ಥಾನಕ್ಕೆ ಹೊಂದಿಸಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Shelters. / ಆಶ್ರಯದ ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Can students explain various shelter types? / ಮಕ್ಕಳು ವಿವಿಧ ಮನೆಗಳ ವಿಧಗಳನ್ನು ವಿವರಿಸಬಲ್ಲರೇ?", reflect: "___"}
+    ]
+  },
+  "11. Waste is Wealth / ತ್ಯಾಜ್ಯವೇ ಸಂಪತ್ತು": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "129", hours: "7",
+    capacity: "Understands waste segregation (wet and dry), recycling, and waste management. / ತ್ಯಾಜ್ಯ ವಿಂಗಡಣೆ (ಹಸಿ ಮತ್ತು ಒಣ), ಮರುಬಳಕೆ ಮತ್ತು ತ್ಯಾಜ್ಯ ನಿರ್ವಹಣೆ ಅರಿಯುವುದು.",
+    grammar: "Waste / ತ್ಯಾಜ್ಯ, Segregation / ವಿಂಗಡಣೆ, Recycling / ಮರುಬಳಕೆ, Wealth / ಸಂಪತ್ತು.",
+    project: "Make a best-out-of-waste decorative item using old plastic bottles or paper / ಹಳೆಯ ಪ್ಲಾಸ್ಟಿಕ್ ಬಾಟಲಿ ಬಳಸಿ ತ್ಯಾಜ್ಯದಿಂದ ಕರಕುಶಲ ವಸ್ತು ತಯಾರಿಸುವುದು.",
+    stages: [
+      {desc: "Engage: Discuss garbage generated at home and school daily. / ಮನೆ ಮತ್ತು ಶಾಲೆಯಲ್ಲಿ ಪ್ರತಿದಿನ ಉತ್ಪತ್ತಿಯಾಗುವ ಕಸದ ಬಗ್ಗೆ ಚರ್ಚಿಸುವುದು.", activity: "Sort classroom waste into two bins. / ತರಗತಿಯ ಕಸವನ್ನು ಎರಡು ಡಬ್ಬಿಗಳಿಗೆ ವಿಂಗಡಿಸುವುದು.", material: "Two dustbins / ಎರಡು ಕಸದ ಡಬ್ಬಿ", eval: "What is wet waste and dry waste? / ಹಸಿ ಕಸ ಮತ್ತು ಒಣ ಕಸ ಎಂದರೇನು?", reflect: ""},
+      {desc: "Explore: Investigate recycling processes and composting. / ಮರುಬಳಕೆ ಪ್ರಕ್ರಿಯೆ ಮತ್ತು ಕಾಂಪೋಸ್ಟ್ ಗೊಬ್ಬರ ತಯಾರಿಕೆ ಅನ್ವೇಷಣೆ.", activity: "Group activity on composting organic waste. / ಹಸಿ ಕಸದಿಂದ ಗೊಬ್ಬರ ಮಾಡುವ ಗುಂಪು ಚಟುವಟಿಕೆ.", material: "Soil, organic waste / ಮಣ್ಣು", eval: "How does wet waste turn into manure? / ಹಸಿ ಕಸವು ಹೇಗೆ ಗೊಬ್ಬರವಾಗಿ ಬದಲಾಗುತ್ತದೆ?", reflect: ""},
+      {desc: "Explain: Explain 3Rs (Reduce, Reuse, Recycle) and waste management in bilingual form. / 3R ನಿಯಮ (ಕಡಿತಗೊಳಿಸಿ, ಮರುಬಳಕೆ ಮಾಡಿ, ಮರುಚಕ್ರಗೊಳಿಸಿ) ಮತ್ತು ತ್ಯಾಜ್ಯ ನಿರ್ವಹಣೆಯನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate waste management steps on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ತ್ಯಾಜ್ಯ ನಿರ್ವಹಣೆ ವಿವರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "What do 3Rs stand for? / 3R ಎಂದರೆ ಏನು?", reflect: ""},
+      {desc: "Expand: Solve waste management worksheets. / ತ್ಯಾಜ್ಯ ನಿರ್ವಹಣೆ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "List 4 items that can be recycled. / ಮರುಬಳಕೆ ಮಾಡಬಹುದಾದ ೪ ವಸ್ತುಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ.", reflect: ""},
+      {desc: "Evaluate: Written test on Waste is Wealth. / ತ್ಯಾಜ್ಯವೇ ಸಂಪತ್ತು ಕುರಿತು ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Answer review questions. / ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Are waste segregation concepts clear? / ತ್ಯಾಜ್ಯ ವಿಂಗಡಣೆ ಪರಿಕಲ್ಪನೆ ಸ್ಪಷ್ಟವಾಗಿದೆಯೇ?", reflect: "___"}
+    ]
+  },
+  "12. Learn Mapping - Know directions / ನಕ್ಷೆ ರಚನೆ - ದಿಕ್ಕುಗಳ ಅರಿವು": {
+    genre: "Concept / ಪರಿಕಲ್ಪನೆ", field: "Social Studies / ಸಮಾಜ ವಿಜ್ಞಾನ", author: "KTBS Bilingual Textbook", pageno: "150", hours: "7",
+    capacity: "Identifies four main directions (East, West, North, South) and reads simple maps. / ನಾಲ್ಕು ಮುಖ್ಯ ದಿಕ್ಕುಗಳನ್ನು (ಪೂರ್ವ, ಪಶ್ಚಿಮ, ಉತ್ತರ, ದಕ್ಷಿಣ) ಗುರುತಿಸುವುದು ಮತ್ತು ಸರಳ ನಕ್ಷೆಗಳನ್ನು ಓದುವುದು.",
+    grammar: "Directions / ದಿಕ್ಕುಗಳು, North / ಉತ್ತರ, South / ದಕ್ಷಿಣ, East /ೂರ್ವ, West / ಪಶ್ಚಿಮ, Map / ನಕ್ಷೆ.",
+    project: "Find directions using the Sun in morning and draw a school route map / ಬೆಳಗಿನ ಸೂರ್ಯನ ಸಹಾಯದಿಂದ ದಿಕ್ಕು ಗುರುತಿಸಿ ಶಾಲಾ ಹಾದಿಯ ನಕ್ಷೆ ಬಿಡುವುದು.",
+    stages: [
+      {desc: "Engage: Stand facing the rising sun and identify directions. / ಉದಯಿಸುವ ಸೂರ್ಯನ ಕಡೆ ಮುಖ ಮಾಡಿ ನಿಂತು ದಿಕ್ಕುಗಳನ್ನು ಗುರುತಿಸುವುದು.", activity: "Outdoor direction pointing activity. / ಹೊರಾಂಗಣ ದಿಕ್ಕು ತೋರಿಸುವ ಚಟುವಟಿಕೆ.", material: "None", eval: "Where does the sun rise? / ಸೂರ್ಯ ಎಲ್ಲಿ ಮೂಡುತ್ತಾನೆ?", reflect: ""},
+      {desc: "Explore: Draw a map of the classroom and mark directions. / ತರಗತಿಯ ನಕ್ಷೆ ಬಿಡಿಸಿ ದಿಕ್ಕುಗಳನ್ನು ಗುರುತಿಸುವುದು.", activity: "Classroom mapping activity. / ತರಗತಿ ನಕ್ಷೆ ರಚನೆ ಚಟುವಟಿಕೆ.", material: "Paper, Pencils / ಕಾಗದ, ಪೆನ್ಸಿಲ್", eval: "Which direction is the blackboard from your seat? / ನಿಮ್ಮ ಕುರ್ಚಿಯಿಂದ ಕಪ್ಪುಹಲಗೆ ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿದೆ?", reflect: ""},
+      {desc: "Explain: Explain four main directions and map reading symbols in bilingual form. / ನಾಲ್ಕು ಮುಖ್ಯ ದಿಕ್ಕುಗಳು ಮತ್ತು ನಕ್ಷೆ ಚಿಹ್ನೆಗಳನ್ನು ದ್ವಿಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸುವುದು.", activity: "Demonstrate direction compass on board. / ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ದಿಕ್ಕುಗಳ ಚಕ್ರ ತೋರಿಸುವುದು.", material: "Blackboard / ಕಪ್ಪುಹಲಗೆ", eval: "What are the four main directions? / ನಾಲ್ಕು ಮುಖ್ಯ ದಿಕ್ಕುಗಳು ಯಾವುವು?", reflect: ""},
+      {desc: "Expand: Solve map reading and direction worksheets. / ನಕ್ಷೆ ಓದುವಿಕೆ ಮತ್ತು ದಿಕ್ಕುಗಳ ಕಾರ್ಯಪತ್ರಿಕೆ ಬಿಡಿಸುವುದು.", activity: "Workbook exercises. / ಕಾರ್ಯಪುಸ್ತಕದ ಅಭ್ಯಾಸಗಳು.", material: "Workbook / ಕಾರ್ಯಪುಸ್ತಕ", eval: "Solve direction-based puzzle. / ದಿಕ್ಕು ಆಧಾರಿತ ಒಗಟು ಬಿಡಿಸಿ.", reflect: ""},
+      {desc: "Evaluate: Practical and written test on directions and mapping. / ದಿಕ್ಕುಗಳು ಮತ್ತು ನಕ್ಷೆ ರಚನೆ ಕುರಿತು ಪ್ರಾಯೋಗಿಕ ಹಾಗೂ ಲಿಖಿತ ಮೌಲ್ಯಮಾಪನ.", activity: "Mark directions on a given map outline. / ಕೊಟ್ಟಿರುವ ನಕ್ಷೆಯ ಚೌಕಟ್ಟಿನಲ್ಲಿ ದಿಕ್ಕುಗಳನ್ನು ಗುರುತಿಸುವುದು.", material: "Test paper / ಪರೀಕ್ಷಾ ಪತ್ರ", eval: "Can students identify directions correctly? / ಮಕ್ಕಳು ದಿಕ್ಕುಗಳನ್ನು ಸರಿಯಾಗಿ ಗುರುತಿಸಬಲ್ಲರೇ?", reflect: "___"}
+    ]
+  }
+};
+
+const STAGES = ["Engage","Explore","Explain","Expand","Evaluate"];
+const STAGE_KN = {
+  "Engage":"Engage / ತೊಡಗಿಸಿಕೊಳ್ಳುವಿಕೆ",
+  "Explore":"Explore / ಅನ್ವೇಷಣೆ",
+  "Explain":"Explain / ವಿವರಣೆ",
+  "Expand":"Expand / ವಿಸ್ತರಣೆ",
+  "Evaluate":"Evaluate / ಮೌಲ್ಯಮಾಪನ"
+};
+const STORAGE_KEY = "evs_4th_std_bilingual_v2";
+let idCounter = 0;
+
+function autoResize(textarea) {
+  textarea.style.height = 'auto';
+  textarea.style.height = (textarea.scrollHeight + 2) + 'px';
+}
+
+function autoResizeAll() {
+  setTimeout(() => {
+    document.querySelectorAll('textarea').forEach(ta => autoResize(ta));
+  }, 50);
+}
+
+function buildStageRows(existingRows){
+  let rows = "";
+  STAGES.forEach((st, i)=>{
+    const d = (existingRows && existingRows[i]) ? existingRows[i] : {desc:"",activity:"",material:"",eval:"",reflect:""};
+    rows += `<tr data-stage="${st}">
+      <td class="stage-cell">${STAGE_KN[st]}</td>
+      <td><textarea class="stg-desc" oninput="autoResize(this); saveAll();">${d.desc || ""}</textarea></td>
+      <td><textarea class="stg-activity" oninput="autoResize(this); saveAll();">${d.activity || ""}</textarea></td>
+      <td><textarea class="stg-material" oninput="autoResize(this); saveAll();">${d.material || ""}</textarea></td>
+      <td><textarea class="stg-eval" oninput="autoResize(this); saveAll();">${d.eval || ""}</textarea></td>
+      <td><textarea class="stg-reflect" oninput="autoResize(this); saveAll();">${d.reflect || ""}</textarea></td>
+    </tr>`;
+  });
+  return rows;
+}
+
+function onUnitChange(selectEl){
+  const card = selectEl.closest('.lesson-card');
+  const unitName = selectEl.value;
+  const lessonInfo = LESSON_DATABASE[unitName];
+  if(lessonInfo){
+    card.querySelector('.f-genre').value = lessonInfo.genre;
+    card.querySelector('.f-field').value = lessonInfo.field;
+    card.querySelector('.f-author').value = lessonInfo.author;
+    card.querySelector('.f-pageno').value = lessonInfo.pageno;
+    card.querySelector('.f-hours').value = lessonInfo.hours;
+    card.querySelector('.f-capacity').value = lessonInfo.capacity;
+    card.querySelector('.f-grammar').value = lessonInfo.grammar;
+    card.querySelector('.f-project').value = lessonInfo.project;
+    
+    const tbody = card.querySelector('.stageBody');
+    tbody.innerHTML = buildStageRows(lessonInfo.stages);
+    autoResizeAll();
+  }
+  saveAll();
+}
+
+function addLessonCard(unitKey = null, data = null){
+  const container = document.getElementById('plansContainer');
+  const tpl = document.getElementById('lessonTemplate');
+  const clone = tpl.content.cloneNode(true);
+  const card = clone.querySelector('.lesson-card');
+  idCounter++;
+  card.dataset.id = "card_" + Date.now() + "_" + idCounter;
+
+  container.appendChild(clone);
+  const added = container.lastElementChild;
+  const unitSelect = added.querySelector('.f-unitName');
+
+  if(data){
+    unitSelect.value = data.unitName || "1. The Animal Kingdom / ಪ್ರಾಣಿ ಸಾಮ್ರಾಜ್ಯ";
+    added.querySelector('.f-genre').value = data.genre || "Concept / ಪರಿಕಲ್ಪನೆ";
+    added.querySelector('.f-field').value = data.field || "Environmental Science / ಪರಿಸರ ವಿಜ್ಞಾನ";
+    added.querySelector('.f-date').value = data.date || "";
+    added.querySelector('.f-author').value = data.author || "";
+    added.querySelector('.f-pageno').value = data.pageno || "";
+    added.querySelector('.f-hours').value = data.hours || "6";
+    added.querySelector('.f-capacity').value = data.capacity || "";
+    added.querySelector('.f-grammar').value = data.grammar || "";
+    added.querySelector('.f-project').value = data.project || "";
+    added.querySelector('.f-teacherSign').value = data.teacherSign || "";
+    added.querySelector('.f-hmSign').value = data.hmSign || "";
+
+    const tbody = added.querySelector('.stageBody');
+    tbody.innerHTML = buildStageRows(data.stages);
+  } else if(unitKey) {
+    unitSelect.value = unitKey;
+    onUnitChange(unitSelect);
+  } else {
+    unitSelect.value = "1. The Animal Kingdom / ಪ್ರಾಣಿ ಸಾಮ್ರಾಜ್ಯ";
+    onUnitChange(unitSelect);
+  }
+  autoResizeAll();
+  saveAll();
+  return added;
+}
+
+function deleteCard(btn){
+  if(!confirm("ಈ ಪಾಠ ಯೋಜನೆಯನ್ನು ತೆಗೆದುಹಾಕುವುದೇ? / Remove this lesson plan?")) return;
+  const card = btn.closest('.lesson-card');
+  card.remove();
+  saveAll();
+}
+
+function printSingle(btn){
+  const card = btn.closest('.lesson-card');
+  document.querySelectorAll('.lesson-card').forEach(c=>c.classList.remove('print-target'));
+  card.classList.add('print-target');
+  document.body.classList.add('print-single');
+  autoResizeAll();
+  window.print();
+  setTimeout(()=>{
+    document.body.classList.remove('print-single');
+    card.classList.remove('print-target');
+  }, 500);
+}
+
+function printAll(){
+  const keys = Object.keys(LESSON_DATABASE);
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  keys.forEach(key => {
+    addLessonCard(key);
+  });
+  
+  document.body.classList.remove('print-single');
+  document.querySelectorAll('.lesson-card').forEach(c=>c.classList.remove('print-target'));
+  autoResizeAll();
+  setTimeout(() => {
+    window.print();
+  }, 300);
+}
+
+function loadAllLessons(){
+  const keys = Object.keys(LESSON_DATABASE);
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  keys.forEach(key => {
+    addLessonCard(key);
+  });
+  autoResizeAll();
+}
+
+function collectData(){
+  const school = {
+    schoolName: val('schoolName'), taluk: val('taluk'), district: val('district'),
+    cluster: val('cluster'), year: val('year'), className: val('className'),
+    subject: val('subject'), teacherName: val('teacherName')
+  };
+  const cards = [];
+  document.querySelectorAll('.lesson-card').forEach(card=>{
+    const stages = [];
+    card.querySelectorAll('.stageBody tr').forEach(tr=>{
+      stages.push({
+        desc: tr.querySelector('.stg-desc').value,
+        activity: tr.querySelector('.stg-activity').value,
+        material: tr.querySelector('.stg-material').value,
+        eval: tr.querySelector('.stg-eval').value,
+        reflect: tr.querySelector('.stg-reflect').value
+      });
+    });
+    cards.push({
+      unitName: card.querySelector('.f-unitName').value,
+      genre: card.querySelector('.f-genre').value,
+      field: card.querySelector('.f-field').value,
+      date: card.querySelector('.f-date').value,
+      author: card.querySelector('.f-author').value,
+      pageno: card.querySelector('.f-pageno').value,
+      hours: card.querySelector('.f-hours').value,
+      capacity: card.querySelector('.f-capacity').value,
+      grammar: card.querySelector('.f-grammar').value,
+      project: card.querySelector('.f-project').value,
+      teacherSign: card.querySelector('.f-teacherSign').value,
+      hmSign: card.querySelector('.f-hmSign').value,
+      stages: stages
+    });
+  });
+  return {school, cards};
+}
+function val(id){ const el = document.getElementById(id); return el ? el.value : ""; }
+
+let saveTimer = null;
+function saveAll(){
+  const status = document.getElementById('saveStatus');
+  status.textContent = "Saving... / ಉಳಿಸಲಾಗುತ್ತಿದೆ...";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      status.textContent = "✔ Auto-saved / ಸ್ವಯಂ ಉಳಿಸಲಾಗಿದೆ (" + new Date().toLocaleTimeString() + ")";
+    }catch(e){
+      status.textContent = "⚠ Save failed / ವಿಫಲವಾಯಿತು";
+    }
+  }, 400);
+}
+
+function resetToDefault(){
+  if(confirm("Reset all lesson plans to default? / ಎಲ್ಲಾ ಪಾಠ ಯೋಜನೆಗಳನ್ನು ಮರುಹೊಂದಿಸುವುದೇ?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    loadAll();
+  }
+}
+
+function loadAll(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  let data = null;
+  
+  if(raw){
+    try{
+      data = JSON.parse(raw);
+    }catch(e){
+      console.error(e);
+    }
+  }
+
+  if(data && data.school){
+    Object.keys(data.school).forEach(k=>{
+      const el = document.getElementById(k);
+      if(el) el.value = data.school[k] || "";
+    });
+  } else {
+    document.getElementById('className').value = "4th Standard / ೪ನೇ ತರಗತಿ";
+    document.getElementById('subject').value = "Environmental Studies Bilingual / ಪರಿಸರ ಅಧ್ಯಯನ (ದ್ವಿಭಾಷೆ)";
+    document.getElementById('year').value = "2026-27";
+  }
+  
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  
+  if(data && data.cards && data.cards.length){
+    data.cards.forEach(c=>addLessonCard(null, c));
+  } else {
+    addLessonCard();
+  }
+  autoResizeAll();
+}
+
+window.addEventListener('DOMContentLoaded', loadAll);
+window.addEventListener('load', autoResizeAll);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <!-- ಇದು ಮೊಬೈಲ್‌ನಲ್ಲಿಯೂ ಡೆಸ್ಕ್‌ಟಾಪ್ ವ್ಯೂ ಬರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ -->
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>ನಿಮ್ಮ ಪೇಜ್ ಶೀರ್ಷಿಕೆ</title>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+@media print{
+  .no-print{
+    display:none !important;
+  }
+}
+</style>
+
+<div class="no-print" style="text-align:center;margin:15px 0;">
+  <a href="https://bilingualmediumschools.blogspot.com/2026/04/home-page.html"
+     target="_blank"
+     style="display:inline-block;
+            background:#1565c0;
+            color:#fff;
+            text-decoration:none;
+            padding:10px 18px;
+            border-radius:8px;
+            font-weight:bold;
+            font-size:16px;">
+<br> ರಚನೆ: ಮನೋಹರ್ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್<br>
+    🌐 School Resource Centre – Click Here to Visit
+  </a>
+</div>
+
